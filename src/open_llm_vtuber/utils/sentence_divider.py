@@ -133,11 +133,10 @@ def comma_splitter(text: str) -> Tuple[str, str]:
     if not text:
         return [], ""
 
-    for comma in COMMAS:
-        if comma in text:
-            split_text = text.split(comma, 1)
-            # Return first part with the comma
-            return split_text[0].strip() + comma, split_text[1].strip()
+    for index, char in enumerate(text):
+        if char in COMMAS:
+            # The next chunk may continue the final word or follow a space.
+            return text[:index].strip() + char, text[index + 1 :].lstrip()
     return text, ""
 
 
